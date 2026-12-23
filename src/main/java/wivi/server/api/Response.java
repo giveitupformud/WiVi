@@ -1,10 +1,12 @@
+package wivi.server.api;
+
 import java.time.Instant;
 import java.util.List;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 
 @JsonIgnoreProperties(ignoreUnknown = true)
-public record Root(
+public record Response(
         DataType data,
         Message message) {
 
@@ -78,8 +80,8 @@ public record Root(
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record DepartureTime(
-            Instant timePlanned,
-            Instant timeReal,
+            String timePlanned,
+            String timeReal,
             int countdown) {
     }
 
