@@ -1,34 +1,42 @@
+
 package wivi.server.api;
 
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import java.io.InputStream;
 import java.net.HttpURLConnection;
-import java.net.URL;
-import java.util.Scanner;
+import java.net.URI;
 
 public class Main {
     public static void main(String[] args) {
+        String address = "https://www.wienerlinien.at/ogd_realtime/monitor?stopId=147";
+        HttpURLConnection con = null;
+
         try {
-        String adress = "https://www.wienerlinien.at/ogd_realtime/monitor?stopId=147";
-        URL url = new URL(adress);
-            HttpURLConnection con = (HttpURLConnection)url.openConnection();
+            con = (HttpURLConnection) URI.create(address).toURL().openConnection();
             con.setRequestMethod("GET");
-            con.connect();
 
-            int responsecode = con.getResponseCode();
-            if(responsecode != 200){
-                throw new RuntimeException("HttpResponseCode: " + responsecode);
-            }else{
-                
-                String inline = "";
-                Scanner scanner =  new Scanner(url.openStream());
-
-                while(scanner.hasNext()){
-                    inline+= scanner.nextLine();
-                }
+            int responseCode = con.getResponseCode();
+            if (responseCode != 200) {
+                throw new RuntimeException("HttpResponseCode: " + responseCode);
             }
 
+            ObjectMapper mapper = new ObjectMapper()
+                    .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 
-        }catch (Exception e){
+            try (InputStream in = con.getInputStream()) {
+                Response response = mapper.readValue(in, Response.class);
+
+                response.data().monitors().forEach(m ->
+                        System.out.println(m.locationStop().properties().title()));
+            }
+        } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            if (con != null) {
+                con.disconnect();
+            }
         }
     }
 }
