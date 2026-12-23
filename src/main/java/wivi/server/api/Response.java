@@ -110,7 +110,7 @@ public record Response(
     public record Message(
             String value,
             int messageCode,
-            Instant serverTime) {
+            String serverTime) {
     }
 }
 
