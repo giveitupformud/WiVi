@@ -25,6 +25,9 @@ public class ErrorHandling {
         return errorHandlingInstance;
     }
 
+    //Exception übergeben
+    //für die message .getMessage() verwenden
+    //Exceptions schreiben für die API Fehler mit fixen Message Feldern
     public void addEventToList(String msg, String logToAddTo) {
         Date date = new Date();
         SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS ");
