@@ -15,9 +15,7 @@ public class Server {
         try (DatagramSocket socket = new DatagramSocket()){
             MonitorApi api = new MonitorApi();
             Response single = api.fetchMonitor(147);
-            String msg = single.data().monitors().getFirst().locationStop().properties().title();
-            System.out.println(msg);
-            byte[] buf = msg.getBytes();
+            byte[] buf = serializeResponse(single);
             InetAddress host = InetAddress.getLocalHost();
             DatagramPacket packet = new DatagramPacket(buf, buf.length, host, 4711);
             socket.send(packet);
@@ -29,6 +27,16 @@ public class Server {
             eH.addEventToList("IOException: Error with sending message!", "errorLog");
         }
 
+    }
+
+    static byte[] serializeResponse(Response toSerialize) {
+        try(ByteArrayOutputStream bos = new ByteArrayOutputStream();
+            ObjectOutputStream oos = new ObjectOutputStream(bos)) {
+            oos.writeObject(toSerialize);
+            return bos.toByteArray();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
 }
