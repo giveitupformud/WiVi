@@ -3,10 +3,8 @@ package wivi.client;
 import wivi.ErrorHandling.*;
 import wivi.server.api.Response;
 
-import javax.xml.crypto.Data;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
-import java.io.ObjectInput;
 import java.io.ObjectInputStream;
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
@@ -24,21 +22,26 @@ public class Client {
             response.data().monitors().forEach(m ->
                     System.out.println(m.locationStop().properties().title()));
         } catch (SocketException e) {
-            throw new RuntimeException(e);
+            ErrorHandling eH = ErrorHandling.getErrorHandlingInstance();
+            eH.addEventToList("SocketException: Error with opening Socket!", "errorLog");
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            ErrorHandling eH = ErrorHandling.getErrorHandlingInstance();
+            eH.addEventToList("IOException: Error with sending message!", "errorLog");
         }
     }
 
     static Response deserializeResponse(byte[] toDeserialize) {
-        try(ByteArrayInputStream bis = new ByteArrayInputStream(toDeserialize);
-            ObjectInputStream ois = new ObjectInputStream(bis)) {
-            return (Response) ois.readObject();
+        Response result = null;
+        try (ByteArrayInputStream bis = new ByteArrayInputStream(toDeserialize);
+             ObjectInputStream ois = new ObjectInputStream(bis)) {
+            result = (Response) ois.readObject();
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            ErrorHandling eH = ErrorHandling.getErrorHandlingInstance();
+            eH.addEventToList("IOException: Error with opening Streams!", "errorLog");
         } catch (ClassNotFoundException e) {
-            throw new RuntimeException(e);
+            ErrorHandling eH = ErrorHandling.getErrorHandlingInstance();
+            eH.addEventToList("ClassNotFoundException: Error with reading from ObjectInputStream!", "errorLog");
         }
+        return result;
     }
-
 }
