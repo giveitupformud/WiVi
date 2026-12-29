@@ -7,6 +7,7 @@ public class Main {
         MonitorApi api = new MonitorApi();
         MonitorTask task = new MonitorTask(api, List.of(147, 148));
 
+        //for test prints
         Runnable fetchAndPrint = () -> {
             task.run();
             print(task.getLatestResponse());

@@ -10,6 +10,10 @@ import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
 
+
+/**
+ * Client for the Monitor endpoint of the Wiener Linien real-time API.
+ */
 public class MonitorApi {
 
     private static final String BASE_URL = "https://www.wienerlinien.at/ogd_realtime/monitor";
@@ -18,10 +22,26 @@ public class MonitorApi {
     private final ObjectMapper mapper = new ObjectMapper()
             .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 
+    /**
+     * Fetches real-time data for one or more stops in a single request.
+     * @param stopIds             Stops to query, must not be empty
+     * @param activateTrafficInfo traffic into types, e.g "stoerungkurz";
+     *                            may be empty
+     * @return returns parsed API response
+     * @throws IOException if the request fauls or the status is not 200
+     * @throws IllegalArgumentException if stopIds is null or empty
+     */
     public Response fetchMonitor(List<Integer> stopIds, List<String> activateTrafficInfo) throws IOException {
         return request(buildUrl(stopIds, activateTrafficInfo));
     }
 
+/**
+ * Fetches real-time data for one or more stops in a single request.
+ *
+ * @param stopId stop to query
+ * @return the parse API response
+ * @throws IOException fi the request fials or status is not 200
+ * */
     public Response fetchMonitor(int stopId) throws IOException {
         return fetchMonitor(List.of(stopId), List.of());
     }
@@ -47,6 +67,15 @@ public class MonitorApi {
         }
     }
 
+    /**
+     * Builds the request URL. Each value is added as its own query parameter,
+     * because the API expects the parameter name to be repeated.
+     *
+     * @param stopIds             stops to query, must not be empty
+     * @param activateTrafficInfo traffic info types, may be null or empty
+     * @return the complete URL
+     * @throws IllegalArgumentException if stopIds is null or empty
+     */
     private String buildUrl(List<Integer> stopIds, List<String> activateTrafficInfo) {
         if (stopIds == null || stopIds.isEmpty()) {
             throw new IllegalArgumentException("stopIds must not be empty");
