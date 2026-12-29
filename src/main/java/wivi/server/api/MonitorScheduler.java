@@ -16,7 +16,9 @@ public class MonitorScheduler {
         this.task = task;
         this.intervalSeconds = intervalSeconds;
     }
-
+    public void start() {
+        executor.scheduleWithFixedDelay(task, 0, intervalSeconds, TimeUnit.SECONDS);
+    }
     public void stop() {
         executor.shutdown();
         try {
