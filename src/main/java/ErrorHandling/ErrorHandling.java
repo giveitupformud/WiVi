@@ -28,20 +28,20 @@ public class ErrorHandling {
     //Exception übergeben
     //für die message .getMessage() verwenden
     //Exceptions schreiben für die API Fehler mit fixen Message Feldern
-    public void addEventToList(String msg, String logToAddTo) {
+    public void addEventToList(CustomException ex, boolean isError) {
         Date date = new Date();
         SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS ");
-        switch (logToAddTo) {
-            case "errorLog": {
-                this.errorLog.add(format.format(date) + " " + msg + "\n");
-            }
-            case "warningLog": {
-                this.warningLog.add(format.format(date) + " " + msg + "\n");
-            }
-            case "informationLog": {
-                this.informationLog.add(format.format(date) + " " + msg + "\n");
-            }
+        if(isError) {
+            this.errorLog.add(format.format(date) + " Error Message:" + ex.getErrorMessage() + " Error Code:" + ex.getErrorCode() + "\n");
+        } else {
+            this.warningLog.add(format.format(date) + " Warning Message:" + ex.getErrorMessage() + " Error Code:" + ex.getErrorCode() + "\n");
         }
+    }
+
+    public void addEventToList(String msg) {
+        Date date = new Date();
+        SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS ");
+        this.informationLog.add(format.format(date) + " Info Message:" + msg + "\n");
     }
 
     public void printEventLog(String logToPrint) {
