@@ -1,4 +1,4 @@
-package ErrorHandling;
+package wivi.ErrorHandling;
 
 public interface CustomException {
 

@@ -12,7 +12,21 @@ import java.net.SocketException;
 
 public class Client {
 
-    static void main(String[] args) {
+    private Response fetchedResp;
+
+    public Client() {
+        this.fetchedResp = null;
+    }
+
+    public Response getFetchedResp() {
+        return fetchedResp;
+    }
+
+    public void setFetchedResp(Response fetchedResp) {
+        this.fetchedResp = fetchedResp;
+    }
+
+    public static void main(String[] args) {
         try(DatagramSocket socket = new DatagramSocket(4711)) {
             byte[] buf = new byte[10000];
             DatagramPacket packet = new DatagramPacket(buf, buf.length);
@@ -23,10 +37,10 @@ public class Client {
                     System.out.println(m.locationStop().properties().title()));
         } catch (SocketException e) {
             ErrorHandling eH = ErrorHandling.getErrorHandlingInstance();
-            eH.addEventToList("SocketException: Error with opening Socket!", "errorLog");
+            eH.addEventToList("error");
         } catch (IOException e) {
             ErrorHandling eH = ErrorHandling.getErrorHandlingInstance();
-            eH.addEventToList("IOException: Error with sending message!", "errorLog");
+            eH.addEventToList("error");
         }
     }
 
@@ -37,10 +51,10 @@ public class Client {
             result = (Response) ois.readObject();
         } catch (IOException e) {
             ErrorHandling eH = ErrorHandling.getErrorHandlingInstance();
-            eH.addEventToList("IOException: Error with opening Streams!", "errorLog");
+            eH.addEventToList("error");
         } catch (ClassNotFoundException e) {
             ErrorHandling eH = ErrorHandling.getErrorHandlingInstance();
-            eH.addEventToList("ClassNotFoundException: Error with reading from ObjectInputStream!", "errorLog");
+            eH.addEventToList("error");
         }
         return result;
     }

@@ -1,4 +1,4 @@
-package ErrorHandling;
+package wivi.ErrorHandling;
 
 public class GetRequestParameterInvalidCustomException extends Throwable implements CustomException {
 

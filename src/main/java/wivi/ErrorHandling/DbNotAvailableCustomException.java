@@ -1,4 +1,4 @@
-package ErrorHandling;
+package wivi.ErrorHandling;
 
 public class DbNotAvailableCustomException extends Throwable implements CustomException {
 

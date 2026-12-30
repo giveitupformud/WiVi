@@ -1,4 +1,4 @@
-package ErrorHandling;
+package wivi.ErrorHandling;
 
 public class StopDoesNotExistCustomException extends Throwable implements CustomException {
 
