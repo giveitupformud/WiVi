@@ -1,5 +1,6 @@
 package wivi.server.api;
 
+import java.io.Serializable;
 import java.time.Instant;
 import java.util.List;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
@@ -8,31 +9,31 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record Response(
         DataType data,
-        Message message) {
+        Message message) implements Serializable {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record DataType(
-            List<Monitor> monitors) {
+            List<Monitor> monitors) implements Serializable{
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record Monitor(
             LocationStop locationStop,
             List<Line> lines,
-            Attributes2 attributes) {
+            Attributes2 attributes) implements Serializable{
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record LocationStop(
             String type,
             Geometry geometry,
-            Properties properties) {
+            Properties properties) implements Serializable{
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record Geometry(
             String type,
-            List<Double> coordinates) {
+            List<Double> coordinates) implements Serializable{
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -44,12 +45,12 @@ public record Response(
             String type,
             String coordName,
             String gate,
-            Attributes attributes) {
+            Attributes attributes) implements Serializable{
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record Attributes(
-            int rbl) {
+            int rbl) implements Serializable{
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -64,25 +65,25 @@ public record Response(
             boolean trafficjam,
             Departures departures,
             String type,
-            int lineId) {
+            int lineId) implements Serializable{
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record Departures(
-            List<Departure> departure) {
+            List<Departure> departure) implements Serializable{
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record Departure(
             DepartureTime departureTime,
-            Vehicle vehicle) {
+            Vehicle vehicle) implements Serializable{
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record DepartureTime(
             String timePlanned,
             String timeReal,
-            int countdown) {
+            int countdown) implements Serializable{
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -98,19 +99,19 @@ public record Response(
             boolean trafficjam,
             String type,
             Attributes2 attributes,
-            int linienId) {
+            int linienId) implements Serializable{
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record Attributes2(
-    ) {
+    ) implements Serializable{
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record Message(
             String value,
             int messageCode,
-            String serverTime) {
+            String serverTime) implements Serializable{
     }
 }
 
