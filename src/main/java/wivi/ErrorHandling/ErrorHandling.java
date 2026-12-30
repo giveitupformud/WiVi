@@ -1,4 +1,4 @@
-package ErrorHandling;
+package wivi.ErrorHandling;
 
 import java.io.*;
 import java.text.SimpleDateFormat;
