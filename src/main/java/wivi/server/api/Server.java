@@ -12,6 +12,10 @@ import wivi.ErrorHandling.ErrorHandling;
 public class Server {
 
     public static void main(String[] args) {
+        sendLatestResponse();
+    }
+
+    private static void sendLatestResponse() {
         try (DatagramSocket socket = new DatagramSocket()){
             MonitorApi api = new MonitorApi();
             Response single = api.fetchMonitor(147);
@@ -26,7 +30,6 @@ public class Server {
             ErrorHandling eH = ErrorHandling.getErrorHandlingInstance();
             eH.addEventToList("IOException: Error with sending message!", "errorLog");
         }
-
     }
 
     static byte[] serializeResponse(Response toSerialize) {
