@@ -25,10 +25,10 @@ public class Server {
             socket.send(packet);
         } catch (SocketException e) {
             ErrorHandling eH = ErrorHandling.getErrorHandlingInstance();
-            eH.addEventToList("SocketException: Error with opening Socket!", "errorLog");
+            eH.addEventToList("error");
         } catch (IOException e) {
             ErrorHandling eH = ErrorHandling.getErrorHandlingInstance();
-            eH.addEventToList("IOException: Error with sending message!", "errorLog");
+            eH.addEventToList("error");
         }
     }
 

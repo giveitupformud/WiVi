@@ -1,7 +1,7 @@
-import wivi.ErrorHandling.ErrorHandling;
+import wivi.ErrorHandling.*;
+import javafx.application.Application;
+import wivi.gui.WiViApplication;
 
 public class Main {
-    public static void main(String[] args) {
-        
-    }
+
 }
