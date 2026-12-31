@@ -41,6 +41,7 @@ public class MonitorTask implements Runnable{
     public void run() {
         try {
             this.response = monitor.fetchMonitor(this.stopIds, List.of());
+
         } catch (Exception e) {
             System.err.println(e);
         }

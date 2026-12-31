@@ -24,8 +24,9 @@ public class WiViController {
         if(txt_enter_stopid.getText().isEmpty()) {
             throw new RuntimeException();
         } else {
-            Client.setStopId(Integer.parseInt(txt_enter_stopid.getText()));
-            populateRealtimeFields(Client.getLatestResponse());
+            Client client = new Client();
+            client.clientRequestStopId(Integer.parseInt(txt_enter_stopid.getText()));
+            populateRealtimeFields(client.getLatestResponse());
         }
     }
 

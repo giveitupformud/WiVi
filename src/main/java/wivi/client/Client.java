@@ -4,34 +4,54 @@ import wivi.ErrorHandling.*;
 import wivi.server.api.MonitorApi;
 import wivi.server.api.Response;
 
+import javax.swing.text.html.HTMLDocument;
 import javax.xml.crypto.Data;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
-import java.net.DatagramPacket;
-import java.net.DatagramSocket;
-import java.net.InetAddress;
-import java.net.SocketException;
+import java.net.*;
 
 public class Client {
 
-    private static int stopId = -1;
-    private static Response latestResponse = null;
+    public Response latestResponse;
 
-    public static int getStopId() {
-        return stopId;
-    }
-
-    public static void setStopId(int stopId) {
-        Client.stopId = stopId;
-    }
-
-    public static Response getLatestResponse() {
+    public Response getLatestResponse() {
         return latestResponse;
     }
 
-    public static void setLatestResponse(Response latestResponse) {
-        Client.latestResponse = latestResponse;
+    public static void main(String[] args) {
+
+    }
+
+    public void clientRequestStopId(int stid) {
+
+        try {
+            InetAddress address = InetAddress.getLocalHost();
+            DatagramSocket socket = new DatagramSocket();
+            boolean firstRun = true;
+            while(true) {
+                if(firstRun) {
+                    byte[] stopIdBuffer = Integer.toString(stid).getBytes();
+                    DatagramPacket stopIdToSend = new DatagramPacket(stopIdBuffer, stopIdBuffer.length, address, 4711);
+                    socket.send(stopIdToSend);
+                }
+                firstRun = false;
+
+                byte[] recievedResponse = new byte[10000];
+                DatagramPacket recRespPacket = new DatagramPacket(recievedResponse, recievedResponse.length);
+                socket.receive(recRespPacket);
+                recievedResponse = recRespPacket.getData();
+                Response response = deserializeResponse(recievedResponse);
+
+                latestResponse = response;
+            }
+        } catch (UnknownHostException e) {
+            throw new RuntimeException(e);
+        } catch (SocketException e) {
+            throw new RuntimeException(e);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     static Response deserializeResponse(byte[] toDeserialize) {
@@ -41,45 +61,13 @@ public class Client {
             result = (Response) ois.readObject();
         } catch (IOException e) {
             ErrorHandling eH = ErrorHandling.getErrorHandlingInstance();
-            //eH.addEventToList("IOException: Error with opening Streams!", "errorLog");
+            //eH.addEvenStToList("IOException: Error with opening Streams!", "errorLog");
         } catch (ClassNotFoundException e) {
             ErrorHandling eH = ErrorHandling.getErrorHandlingInstance();
             //eH.addEventToList("ClassNotFoundException: Error with reading from ObjectInputStream!", "errorLog");
         }
         return result;
     }
-
-    public static void clientRequestStopId(int stid) {
-        Response result = null;
-        try (DatagramSocket socket = new DatagramSocket(4711)){
-            byte[] buf = Integer.toString(stid).getBytes();
-            InetAddress host = InetAddress.getLocalHost();
-            DatagramPacket packet = new DatagramPacket(buf, buf.length, host, 4711);
-            socket.send(packet);
-            byte[] responseBuf = new byte[10000];
-            DatagramPacket responsePacket = new DatagramPacket(responseBuf, responseBuf.length);
-            socket.receive(responsePacket);
-            responseBuf = responsePacket.getData();
-            setLatestResponse(deserializeResponse(responseBuf));
-        } catch (SocketException e) {
-            ErrorHandling eH = ErrorHandling.getErrorHandlingInstance();
-            //eH.addEventToList("error");
-        } catch (IOException e) {
-            ErrorHandling eH = ErrorHandling.getErrorHandlingInstance();
-            //eH.addEventToList("error");
-        }
-    }
-
-    public static void main(String[] args) {
-        while(true) {
-            if(stopId != -1) {
-                clientRequestStopId(stopId);
-                stopId = -1;
-            }
-
-        }
-    }
-
      /*
     private static void recieveResponse() {
         try(DatagramSocket socket = new DatagramSocket(4711)) {
