@@ -25,8 +25,7 @@ public class WiViController {
             throw new RuntimeException();
         } else {
             Client client = new Client();
-            client.clientRequestStopId(Integer.parseInt(txt_enter_stopid.getText()));
-            populateRealtimeFields(client.getLatestResponse());
+            populateRealtimeFields(client.clientRequestStopId(Integer.parseInt(txt_enter_stopid.getText())));
         }
     }
 

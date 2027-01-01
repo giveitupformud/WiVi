@@ -13,38 +13,33 @@ import java.net.*;
 
 public class Client {
 
-    public Response latestResponse;
-
-    public Response getLatestResponse() {
-        return latestResponse;
-    }
-
     public static void main(String[] args) {
-
+        Client test = new Client();
+        test.clientRequestStopId(143);
+        Client test2 = new Client();
+        test2.clientRequestStopId(156);
     }
 
-    public void clientRequestStopId(int stid) {
+    public Response clientRequestStopId(int stid) {
 
         try {
             InetAddress address = InetAddress.getLocalHost();
             DatagramSocket socket = new DatagramSocket();
-            boolean firstRun = true;
-            while(true) {
-                if(firstRun) {
+            //boolean firstRun = true;
+
+                //if(firstRun) {
                     byte[] stopIdBuffer = Integer.toString(stid).getBytes();
                     DatagramPacket stopIdToSend = new DatagramPacket(stopIdBuffer, stopIdBuffer.length, address, 4711);
                     socket.send(stopIdToSend);
-                }
-                firstRun = false;
+                //}
+                //firstRun = false;
 
                 byte[] recievedResponse = new byte[10000];
                 DatagramPacket recRespPacket = new DatagramPacket(recievedResponse, recievedResponse.length);
                 socket.receive(recRespPacket);
                 recievedResponse = recRespPacket.getData();
-                Response response = deserializeResponse(recievedResponse);
+                return deserializeResponse(recievedResponse);
 
-                latestResponse = response;
-            }
         } catch (UnknownHostException e) {
             throw new RuntimeException(e);
         } catch (SocketException e) {
